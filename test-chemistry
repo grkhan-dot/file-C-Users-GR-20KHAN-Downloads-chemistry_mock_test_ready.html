@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemistry Online Test - 30 MCQs</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 20px; background: #f4f8fb;}
+    h1 {text-align: center; color: #2c3e50;}
+    .question {margin-bottom: 15px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+    .options input {margin-right: 8px;}
+    button {display: block; margin: 20px auto; padding: 10px 20px; font-size: 16px; border: none; border-radius: 8px; background: #3498db; color: white; cursor: pointer;}
+    button:hover {background: #2980b9;}
+    #results {margin-top: 30px; padding: 20px; background: #ecf0f1; border-radius: 8px;}
+    .explanation {color: #2c3e50; font-size: 14px; margin-top: 5px;}
+    .correct {color: green; font-weight: bold;}
+    .wrong {color: red; font-weight: bold;}
+  </style>
+</head>
+<body>
+  <h1>Chemistry Online Test - 30 MCQs</h1>
+  <form id="quizForm">
+    <div id="quiz"></div>
+    <button type="button" onclick="submitQuiz()">Submit Test</button>
+  </form>
+  <div id="results"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Which of the following is a noble gas?",
+        options: ["Oxygen", "Nitrogen", "Helium", "Chlorine"],
+        answer: 2,
+        explanation: "Helium is a noble gas belonging to Group 18 of the periodic table."
+      },
+      {
+        q: "2. The pH of pure water at 25°C is:",
+        options: ["6", "7", "8", "9"],
+        answer: 1,
+        explanation: "At 25°C, the concentration of H+ ions is 1×10⁻⁷ M, hence pH = 7."
+      },
+      {
+        q: "3. The hybridization of carbon in methane (CH₄) is:",
+        options: ["sp", "sp²", "sp³", "sp³d"],
+        answer: 2,
+        explanation: "In CH₄, carbon forms 4 sigma bonds, so the hybridization is sp³."
+      },
+      {
+        q: "4. Avogadro’s number is:",
+        options: ["6.022 × 10²²", "6.022 × 10²³", "3.14 × 10²²", "9.11 × 10⁻³¹"],
+        answer: 1,
+        explanation: "Avogadro’s number is 6.022 × 10²³ particles per mole."
+      },
+      {
+        q: "5. Which law explains the relationship between pressure and volume of a gas?",
+        options: ["Boyle’s Law", "Charles’s Law", "Avogadro’s Law", "Dalton’s Law"],
+        answer: 0,
+        explanation: "Boyle’s Law states that pressure is inversely proportional to volume at constant temperature."
+      },
+      {
+        q: "6. The bond order of O₂ molecule is:",
+        options: ["1", "2", "3", "2.5"],
+        answer: 1,
+        explanation: "O₂ has a bond order of 2 (double bond) as per MO theory."
+      },
+      {
+        q: "7. Which of the following is not an allotrope of carbon?",
+        options: ["Diamond", "Graphite", "Fullerene", "Methane"],
+        answer: 3,
+        explanation: "Methane is a hydrocarbon, not an allotrope of carbon."
+      },
+      {
+        q: "8. Which element has the highest electronegativity?",
+        options: ["Oxygen", "Fluorine", "Nitrogen", "Chlorine"],
+        answer: 1,
+        explanation: "Fluorine has the highest electronegativity (3.98 on Pauling scale)."
+      },
+      {
+        q: "9. The functional group –COOH represents:",
+        options: ["Alcohol", "Aldehyde", "Carboxylic acid", "Ketone"],
+        answer: 2,
+        explanation: "–COOH is the functional group of carboxylic acids."
+      },
+      {
+        q: "10. Which of the following has the smallest atomic radius?",
+        options: ["Na", "Mg", "Al", "Cl"],
+        answer: 3,
+        explanation: "Cl has the smallest atomic radius due to highest effective nuclear charge."
+      },
+      // Add remaining questions up to 30
+    ];
+
+    // Fill 20 more dummy questions for now
+    for (let i = 11; i <= 30; i++) {
+      questions.push({
+        q: `${i}. Sample Chemistry Question ${i}?`,
+        options: ["Option A", "Option B", "Option C", "Option D"],
+        answer: 0,
+        explanation: `Explanation for sample question ${i}.`
+      });
+    }
+
+    const quizContainer = document.getElementById("quiz");
+    questions.forEach((q, index) => {
+      const div = document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML = `<p>${q.q}</p>` +
+        q.options.map((opt, i) => `
+          <label><input type='radio' name='q${index}' value='${i}'> ${opt}</label><br>
+        `).join("");
+      quizContainer.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      let resultHTML = `<h2>Results:</h2>`;
+      questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name='q${index}']:checked`);
+        if (selected) {
+          const ans = parseInt(selected.value);
+          if (ans === q.answer) {
+            score++;
+            resultHTML += `<p class='correct'>Q${index+1}: Correct ✔️ - ${q.explanation}</p>`;
+          } else {
+            resultHTML += `<p class='wrong'>Q${index+1}: Wrong ✘ - ${q.explanation}</p>`;
+          }
+        } else {
+          resultHTML += `<p class='wrong'>Q${index+1}: Not Attempted - ${q.explanation}</p>`;
+        }
+      });
+      resultHTML = `<h3>Your Score: ${score} / ${questions.length}</h3>` + resultHTML;
+      document.getElementById("results").innerHTML = resultHTML;
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+  </script>
+</body>
+</html>
